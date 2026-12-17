@@ -123,15 +123,15 @@
 
 	<!-- filters toolbox: <eq> turns a sentinel like -1 into null (the "all" option of a dropdown);
 	     <to-date> parses/converts and can shift the end date by one day; <primary> makes orderId
-	     dominate (other conditions stop filtering when it has a value);
-	     <cache-arg> reverse-matches a name from the translate cache into precise id codes -->
+	     dominate (other conditions stop filtering when it has a value).
+	     <cache-arg> is demonstrated on sc_cache_arg_case below: since 6.0.20 the alias must be
+	     a parameter the SQL itself declares, so it cannot live on this order-based query -->
 	<sql id="sc_filters_case">
 		<filters>
 			<eq params="organId" value="-1" />
 			<to-date params="beginDate" format="yyyy-MM-dd" />
 			<to-date params="endDate" format="yyyy-MM-dd" increment-time="1" increment-unit="days" />
 			<primary param="orderId" />
-			<cache-arg cache-name="staffIdName" param="staffName" alias-name="staffIds" />
 		</filters>
 		<value>
 		<![CDATA[

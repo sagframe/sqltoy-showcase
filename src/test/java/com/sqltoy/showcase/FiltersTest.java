@@ -1,7 +1,6 @@
 package com.sqltoy.showcase;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.Map;
@@ -22,8 +21,12 @@ class FiltersTest {
 	LightDao lightDao;
 
 	private List<Object[]> find(Map<String, Object> params) {
+		return find("sc_filters_case", params);
+	}
+
+	private List<Object[]> find(String sqlId, Map<String, Object> params) {
 		@SuppressWarnings("rawtypes")
-		List rows = lightDao.find("sc_filters_case", params);
+		List rows = lightDao.find(sqlId, params);
 		List<Object[]> out = new java.util.ArrayList<Object[]>();
 		for (Object r : rows) {
 			out.add((r instanceof Object[]) ? (Object[]) r : ((List) r).toArray());
@@ -59,12 +62,13 @@ class FiltersTest {
 
 	@Test
 	void cacheArgReverseMatchesNameToCodes() {
-		// no LIKE against the staff table: the name is reverse-matched via the translate cache.
-		// here the filter targets the staff cache to prove matching works (order rows unaffected)
+		// no LIKE against the staff table: the name is reverse-matched via the staffIdName
+		// translate cache into precise staff ids. The alias :staffIds is declared by the SQL
+		// itself (sc_cache_arg_case) — required since 6.0.20: an alias absent from the SQL's
+		// own params is a configuration error and fails loudly instead of silently no-oping.
 		Map<String, Object> params = MapKit.keys("staffName").values("Alice");
-		// the sql does not reference :staffIds, so this only verifies the filter runs;
-		// the reverse-match itself is proven in Lesson 4 style caches (see quickstart)
-		List<Object[]> rows = find(params);
-		assertTrue(rows.size() >= 1);
+		List<Object[]> rows = find("sc_cache_arg_case", params);
+		assertEquals(1, rows.size());
+		assertEquals("Alice Chen", rows.get(0)[1]);
 	}
 }
