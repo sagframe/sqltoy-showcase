@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.1</version>
+		<version>4.2.0</version>
 	</parent>
 	<groupId>com.sqltoy.showcase</groupId>
 	<artifactId>sqltoy-showcase</artifactId>
@@ -15,11 +15,11 @@
 		<jdk.version>17</jdk.version>
 		<!-- Boot parent pins 1.18.46; 1.18.48+ required when IDEA compiles with JDK 27 -->
 		<lombok.version>1.18.48</lombok.version>
-		<sqltoy.version>6.0.15</sqltoy.version>
+		<sqltoy.version>6.0.20</sqltoy.version>
 		<h2.version>2.5.252</h2.version>
-		<byte-buddy.version>1.18.15</byte-buddy.version>
+		<byte-buddy.version>1.18.17</byte-buddy.version>
 		<jts-core.version>1.20.0</jts-core.version>
-		<elasticsearch-rest5-client.version>9.5.6</elasticsearch-rest5-client.version>
+		<elasticsearch-rest5-client.version>9.6.0</elasticsearch-rest5-client.version>
 		<testcontainers.version>2.0.5</testcontainers.version>
 	</properties>
 	<dependencies>

@@ -4,7 +4,7 @@ English | [简体中文](#中文说明)
 
 [![CI](https://github.com/sagframe/sqltoy-showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/sagframe/sqltoy-showcase/actions/workflows/ci.yml)
 [![Native Build](https://github.com/sagframe/sqltoy-showcase/actions/workflows/native-build.yml/badge.svg)](https://github.com/sagframe/sqltoy-showcase/actions/workflows/native-build.yml)
-[![SqlToy](https://img.shields.io/badge/SqlToy-6.0.15-blue)](https://github.com/sagframe/sagacity-sqltoy)
+[![SqlToy](https://img.shields.io/badge/SqlToy-6.0.20-blue)](https://github.com/sagframe/sagacity-sqltoy)
 ![Java 17+](https://img.shields.io/badge/Java-17%2B-blue)
 
 **Full-feature demos for SqlToy ORM** — everything beyond the [quickstart lessons](https://github.com/sagframe/sqltoy-quickstart): sharding, multi-datasource, data masking, tree tables, and advanced query features.
@@ -34,6 +34,7 @@ Everything runs on **two in-memory H2 databases** that simulate a sharded topolo
 | [`FiltersTest`](src/test/java/com/sqltoy/showcase/FiltersTest.java) | The `<filters>` toolbox: server-side parameter conditioning (eq/blank/toDate/like/primary/cacheArg…) before the SQL assembles |
 | [`IncludeTest`](src/test/java/com/sqltoy/showcase/IncludeTest.java) | SQL composition with `@include`: reuse a fragment by sqlId, or inject a fragment assembled in Java at runtime |
 | [`JavaSqlFeatureTest`](src/test/java/com/sqltoy/showcase/JavaSqlFeatureTest.java) | The xml-tag capabilities driven from a PLAIN JAVA sql string via `QueryExecutor`: `.filters(...)`, `.translates(...)`, `@fast()` as sql text, and count-optimized pagination |
+| [`NewFeatures61Test`](src/test/java/com/sqltoy/showcase/NewFeatures61Test.java) | 6.0.12 features: lambda cache translate (`lambdaQuery().translate(...)` appends the key column and translates in memory) and entity-style `updateFetch` on a sharding table (lock-by-PK callback; a missing row returns null without inserting) |
 | [`BatchWriteTest`](src/test/java/com/sqltoy/showcase/BatchWriteTest.java) | Batch & parallel writes: `saveAll` in one interaction group; the fluent `save().parallelConfig(...).many(...)` splits a batch across threads |
 | [`AutoDdlTest`](src/test/java/com/sqltoy/showcase/AutoDdlTest.java) | autoDDL: generate CREATE TABLE scripts from the `@Entity` POJOs themselves — the reverse direction of quickvo |
 | [`ReportMoreTest`](src/test/java/com/sqltoy/showcase/ReportMoreTest.java) | Report transforms beyond the quickstart's Lesson 7: `<rows-chain-relative>` (period-over-period between rows) and `<unpivot>` (columns to rows) |
@@ -65,7 +66,7 @@ mvn -Pnative native:compile -DskipTests
 ./target/sqltoy-showcase --smoke   # starts in ~0.1s, prints SMOKE OK after entity load + query + translate cache
 ```
 
-The [native-build workflow](.github/workflows/native-build.yml) does exactly this on ubuntu + GraalVM (manual dispatch + weekly). Known 6.0.8 native limitations: `updateSaveFetch` is unavailable (it generates byte-buddy proxies at runtime) and sql hot-reload is off — sql files are baked into the image.
+The [native-build workflow](.github/workflows/native-build.yml) does exactly this on ubuntu + GraalVM (manual dispatch + weekly). Native notes: sql hot-reload is off — sql files are baked into the image. `updateSaveFetch` **works in native since 6.0.16** when the entity is listed in `spring.sqltoy.native-entity-proxies` (the byte-buddy proxies are pre-generated at AOT build time instead of runtime); the 6.0.8-era "unavailable" limitation no longer applies.
 
 ## Related
 

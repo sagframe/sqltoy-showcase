@@ -1,6 +1,7 @@
 package com.sqltoy.showcase;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -64,6 +65,10 @@ class JavaSqlFeatureTest {
 		// order-independent: other tests may insert staff rows
 		assertTrue(rows.size() >= 6);
 		assertTrue(rows.get(0).getOrganName() != null, "organName must be cache-translated");
+		// the organIdName cache is defined in sqltoy-translate.xml: the raw ORGAN_ID key
+		// must have been replaced by the organization name, not passed through unchanged
+		assertNotEquals(rows.get(0).getOrganId(), rows.get(0).getOrganName(),
+				"organName should be the translated name, not the raw organId");
 	}
 
 	@Test

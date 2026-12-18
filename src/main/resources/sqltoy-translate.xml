@@ -15,6 +15,18 @@
 			</sql>
 		</sql-translate>
 
+		<!-- organId -> organName cache, used by JavaSqlFeatureTest's .translates() demo
+		     (a Translate must reference a cache defined here — see the translate docs) -->
+		<sql-translate cache="organIdName" datasource="ds0">
+			<sql>
+			<![CDATA[
+				--#not_debug#--
+				select ORGAN_ID,ORGAN_NAME
+				from SQLTOY_ORGAN_INFO
+			]]>
+			</sql>
+		</sql-translate>
+
 		<!-- FIFO dynamic cache (see DynamicCacheTest): NO full load — keys missed in the
 		     local FIFOMap are batch-fetched through BigDictDynamicCacheFetch (registered
 		     via spring.sqltoy.dynamicCacheFetch in application.yml). maxSize=5 is tiny on
